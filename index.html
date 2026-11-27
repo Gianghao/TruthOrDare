@@ -1,176 +1,123 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f1eb">
-<title>Deep Conversation for Two</title>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1eb"><title>Truth or Dare — For Two</title>
 <style>
-:root{--bg:#f5f1eb;--paper:#fffdf9;--ink:#292721;--muted:#777166;--line:#e6dfd4;--accent:#795b49;--soft:#eee5dc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(760px,100%);margin:auto;padding:22px 16px 56px}
-header{padding:20px 2px 14px}h1{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:4px 0 10px;letter-spacing:-1px}
-.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
-.sub{color:var(--muted);max-width:620px}.notice{background:var(--soft);padding:13px 15px;border-radius:12px;font-size:14px;margin:16px 0 20px}
-.panel,.question{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}
-.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button,.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 13px;border-radius:10px;font:inherit;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:white}
-button:focus-visible,select:focus-visible{outline:3px solid #bda18c;outline-offset:2px}
-select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink);margin:7px 0}
-.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
-.progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 17px}.bar{height:100%;background:var(--accent);width:0}
-.question{padding:22px 19px}.qnum{color:var(--muted);font-size:13px}.qtext{font-size:clamp(20px,4vw,26px);line-height:1.38;margin:13px 0 20px;letter-spacing:-.3px}
-.hint{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:105px}
-.small{font-size:13px;color:var(--muted)}.list{display:grid;gap:8px}.category{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font:inherit;cursor:pointer}
-.category.active{border-color:var(--accent);background:var(--soft)}.category span:last-child{font-size:12px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0}
-@media(min-width:600px){main{padding-top:36px}.question{padding:28px}}
-</style>
-</head>
-<body>
-<main>
-<header>
-<div class="kicker">A little space for honest conversations</div>
-<h1>Deep Conversation<br>for Two.</h1>
-<p class="sub">Một bộ câu hỏi để hai người khám phá quá khứ, thế giới bên trong và những điều có thể cùng xây dựng trong tương lai.</p>
-</header>
-<div class="notice"><b>Một lời nhắc nhỏ:</b> Không cần trả lời tất cả trong một buổi. Mỗi người có quyền “pass”, xin thêm thời gian hoặc dừng lại. Hãy lắng nghe để hiểu, không phải để phản biện. Đừng dùng câu trả lời riêng tư của nhau làm vũ khí trong một cuộc tranh cãi.</div>
-
-<section class="panel">
-<label for="category"><b>Chọn chương</b></label>
-<select id="category"></select>
-<div class="meta"><span id="count">0 câu hỏi</span><span id="position">Câu 1</span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="controls">
-<button id="prev">← Trước</button><button class="primary" id="random">Câu ngẫu nhiên</button><button id="next">Tiếp →</button>
-</div>
-</section>
-
-<section class="question" aria-live="polite">
-<div class="meta"><span id="chapter">THE PAST</span><span id="level">Nhẹ nhàng</span></div>
-<div class="qtext" id="question"></div>
-<div class="hint" id="follow"></div>
-<div class="actions">
-<button class="primary" id="reveal">Gợi ý đào sâu</button>
-<button id="done">Đánh dấu đã trò chuyện ✓</button>
-</div>
-<p class="small" id="doneText"></p>
-</section>
-
-<section class="panel">
-<b>Cách trò chuyện gợi ý</b>
-<ol>
-<li>Một người trả lời trước, người kia chỉ lắng nghe.</li>
-<li>Người nghe có thể hỏi: “Điều đó đã ảnh hưởng đến bạn như thế nào?”</li>
-<li>Đổi lượt. Cả hai có thể chia sẻ khác nhau mà không cần thống nhất.</li>
-<li>Kết thúc bằng một điều bạn hiểu thêm hoặc trân trọng ở người kia.</li>
-</ol>
-<p class="small">Mẹo: Mỗi buổi chỉ cần 3–5 câu. Một câu hỏi tốt có thể mở ra cả một cuộc trò chuyện.</p>
-</section>
-<footer>Made for two people who are still discovering each other. ♡</footer>
-</main>
+:root{--bg:#f5f1eb;--paper:#fffdf9;--ink:#292721;--muted:#777166;--line:#e6dfd4;--accent:#795b49;--soft:#eee5dc;--truth:#536d83;--dare:#9a624e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(760px,100%);margin:auto;padding:22px 16px 50px}h1{font-size:clamp(30px,7vw,44px);line-height:1.08;margin:5px 0 10px;letter-spacing:-1px}.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}.sub,.small{color:var(--muted)}.notice,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.notice{background:var(--soft);font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.tabs button,button,select{font:inherit;cursor:pointer}.tabs button{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:750}.tabs .active.truth{background:var(--truth);color:white}.tabs .active.dare{background:var(--dare);color:white}select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:7px 0;color:var(--ink)}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.progress{height:6px;background:var(--line);border-radius:9px;margin:12px 0;overflow:hidden}.bar{height:100%;background:var(--accent);width:0}.controls,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button,.actions button{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);flex:1}.primary{background:var(--accent)!important;color:white!important;border-color:var(--accent)!important}.card{padding:24px 19px;min-height:235px;display:flex;flex-direction:column;justify-content:space-between}.card.truth{border-top:5px solid var(--truth)}.card.dare{border-top:5px solid var(--dare)}.kind{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--muted)}.prompt{font-size:clamp(21px,4.5vw,28px);line-height:1.38;margin:18px 0}.extra{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0}li{margin:6px 0}
+</style></head><body><main>
+<div class="kicker">A little adventure for two</div><h1>Truth or Dare ♡</h1><p class="sub">Một bộ bài dành cho hai người đang tìm hiểu nhau — có câu hỏi thật lòng và thử thách để cùng trải nghiệm.</p>
+<div class="notice"><b>Chơi tử tế với nhau:</b> Mỗi người luôn có quyền bỏ qua hoặc đổi thẻ, không cần giải thích. Không ép hôn, chạm vào cơ thể, tiết lộ bí mật của người khác, đăng ảnh hay làm điều nguy hiểm. Chỉ chọn thử thách mà cả hai đều thoải mái.</div>
+<div class="tabs"><button id="truthTab" class="active truth">♡ TRUTH · SỰ THẬT</button><button id="dareTab" class="dare">⚡ DARE · THỬ THÁCH</button></div>
+<section class="panel"><b id="catLabel">Chọn chủ đề Truth</b><select id="category"></select><div class="meta"><span id="count"></span><span id="position"></span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="controls"><button id="prev">← Trước</button><button class="primary" id="random">Rút thẻ ngẫu nhiên</button><button id="next">Tiếp →</button></div></section>
+<section id="card" class="card truth"><div><div class="meta"><span class="kind" id="kind">TRUTH</span><span id="level"></span></div><div class="prompt" id="prompt"></div><div class="extra" id="extra"></div></div><div class="actions"><button id="reveal">Gợi ý / Biến thể</button><button id="done">Đánh dấu đã chơi ✓</button></div><p class="small" id="doneText"></p></section>
+<section class="panel"><b>Gợi ý chơi</b><ol><li>Luân phiên rút Truth hoặc Dare; có thể để người kia chọn thẻ cho mình.</li><li>Với Truth, lắng nghe hết câu trả lời rồi mới chia sẻ góc nhìn.</li><li>Với Dare, ưu tiên sự vui vẻ và đồng thuận — không phải chứng minh tình cảm.</li><li>Mỗi lượt có thể chỉ 15–20 phút. Không cần hoàn thành cả bộ trong một lần.</li></ol><p class="small">Đánh dấu chỉ lưu trong phiên trình duyệt hiện tại; tải lại trang sẽ đặt lại.</p></section><footer>Two people, one honest conversation at a time. ♡</footer></main>
 <script>
-const chapters = [
-{ name:"01 · The Past — Quá khứ", tag:"THE PAST", qs:[
-["Khi còn nhỏ, bạn thường là đứa trẻ như thế nào? Có phần nào của bạn ngày ấy vẫn còn nguyên đến bây giờ?","Nếu gặp phiên bản 8 tuổi của mình, bạn nghĩ em ấy sẽ ngạc nhiên nhất về điều gì ở bạn hiện tại?","Nhẹ nhàng"],
-["Ký ức gia đình nào khiến bạn cảm thấy được yêu thương nhất?","Điều gì trong ký ức đó bạn muốn mang theo vào mái ấm tương lai của mình?","Nhẹ nhàng"],
-["Có trải nghiệm nào thời thơ ấu khiến bạn học cách che giấu cảm xúc hoặc tự mình giải quyết mọi chuyện không?","Ngày nay điều đó còn ảnh hưởng đến cách bạn nhờ giúp đỡ không?","Sâu"],
-["Ai là người đã ảnh hưởng lớn nhất đến cách bạn nhìn nhận thế giới?","Bạn tiếp nhận điều gì từ họ, và điều gì bạn quyết định không lặp lại?","Sâu"],
-["Có giai đoạn nào trong quá khứ mà bạn cảm thấy mình đã phải trưởng thành quá sớm?","Bạn nghĩ mình đã đánh đổi điều gì để vượt qua giai đoạn đó?","Thách thức"],
-["Một quyết định trong quá khứ nào đã thay đổi hướng đi cuộc đời bạn?","Nếu không có quyết định đó, bạn nghĩ mình sẽ trở thành người như thế nào?","Sâu"],
-["Có điều gì về quá khứ mà người khác thường hiểu sai khi nghe bạn kể?","Bạn muốn người nghe hiểu điều gì mà câu chuyện bề mặt chưa thể hiện?","Sâu"],
-["Bạn từng có một ước mơ rất lớn khi còn nhỏ không? Nó đã thay đổi ra sao?","Có phần nào trong ước mơ ấy bạn vẫn muốn thực hiện?","Nhẹ nhàng"]
-]},
-{ name:"02 · The Wounds — Những vết thương", tag:"THE WOUNDS", qs:[
-["Khi buồn hoặc tổn thương, phản ứng đầu tiên của bạn thường là gì: im lặng, nói ra, tránh né hay tìm người ở cạnh?","Người thân thiết nên làm gì để bạn cảm thấy an toàn trong khoảnh khắc đó?","Sâu"],
-["Điều gì khiến bạn khó mở lòng hoặc khó tin tưởng một người?","Niềm tin với bạn được xây dựng bằng lời nói, thời gian hay hành động cụ thể?","Sâu"],
-["Bạn có nỗi sợ nào mà đôi khi chính bạn cũng thấy khó giải thích?","Nỗi sợ ấy đang bảo vệ bạn khỏi điều gì, và đang ngăn bạn khỏi điều gì?","Thách thức"],
-["Có lời nói nào bạn từng nghe và đến giờ vẫn nhớ, dù người nói có thể đã quên?","Bạn ước ngày ấy mình được nghe câu gì thay thế?","Sâu"],
-["Khi cảm thấy mình không đủ tốt, bạn thường tự nói gì với bản thân?","Bạn có thể nói câu gì dịu dàng hơn với chính mình?","Thách thức"],
-["Bạn thường khó tha thứ cho người khác ở điều gì? Còn với chính mình?","Ranh giới nào cần được tôn trọng để bạn có thể tha thứ?","Thách thức"],
-["Có phần nào trong con người bạn mà bạn sợ người khác nhìn thấy rồi sẽ không còn yêu quý bạn?","Bạn cần điều gì để có thể cho người khác thấy phần đó một cách từ từ?","Thách thức"],
-["Khi bạn nói “không sao”, thường có khả năng nào là bạn thực sự đang không ổn?","Làm sao để người kia hỏi han mà không khiến bạn thấy bị ép phải chia sẻ?","Sâu"]
-]},
-{ name:"03 · The Self — Con người hiện tại", tag:"THE SELF", qs:[
-["Ba giá trị nào bạn không muốn đánh mất dù cuộc sống có thay đổi thế nào?","Lần gần nhất bạn phải lựa chọn giữa một giá trị và sự tiện lợi là khi nào?","Sâu"],
-["Bạn tự hào nhất về phẩm chất nào của mình? Phẩm chất nào đôi khi cũng gây rắc rối?","Bạn đang học cách cân bằng hai mặt đó như thế nào?","Nhẹ nhàng"],
-["Bạn nghĩ người khác thường nhìn nhận sai điều gì về tính cách của bạn?","Bạn muốn được nhìn nhận chính xác hơn ở khía cạnh nào?","Sâu"],
-["Điều gì khiến bạn cảm thấy mình đang sống đúng với con người thật?","Có điều gì bạn đang làm chỉ vì kỳ vọng của người khác không?","Thách thức"],
-["Bạn định nghĩa thành công như thế nào nếu không được dùng tiền bạc hay danh tiếng?","Định nghĩa đó có giống với điều bạn đang theo đuổi hiện tại?","Sâu"],
-["Bạn cần bao nhiêu thời gian một mình để cảm thấy cân bằng?","Làm sao để người yêu không hiểu nhầm nhu cầu riêng tư ấy là sự xa cách?","Sâu"],
-["Có niềm tin nào bạn từng chắc chắn đúng nhưng sau này đã thay đổi?","Điều gì khiến bạn đủ can đảm để thay đổi quan điểm?","Thách thức"],
-["Khi mắc lỗi, bạn thường tự bảo vệ mình hay dễ dàng nhận trách nhiệm?","Điều gì khiến việc xin lỗi trở nên khó khăn với bạn?","Thách thức"]
-]},
-{ name:"04 · The Mind — Thế giới tinh thần", tag:"THE MIND", qs:[
-["Theo bạn, một cuộc sống có ý nghĩa là cuộc sống như thế nào?","Nếu phải chọn một điều nhỏ để sống gần hơn với ý nghĩa ấy từ ngày mai, đó là gì?","Sâu"],
-["Bạn nghĩ con người có thể thực sự thay đổi không, hay chỉ học cách kiểm soát bản thân tốt hơn?","Điều gì khiến bạn tin như vậy?","Thách thức"],
-["Bạn thường tìm thấy bình yên ở đâu: trong con người, địa điểm, hoạt động hay suy nghĩ?","Người yêu có thể góp phần tạo ra bình yên đó mà không phải chịu trách nhiệm cho toàn bộ hạnh phúc của bạn như thế nào?","Sâu"],
-["Bạn nghĩ cô đơn và ở một mình khác nhau như thế nào?","Lần gần nhất bạn cảm thấy cô đơn dù đang ở cạnh người khác là khi nào?","Sâu"],
-["Có nguyên tắc sống nào bạn sẽ không thỏa hiệp, kể cả khi điều đó khiến bạn mất đi một cơ hội?","Nếu người bạn yêu không đồng ý với nguyên tắc ấy, hai người nên làm gì?","Thách thức"],
-["Bạn tin điều gì về tình yêu mà bạn nghĩ nhiều người có thể không đồng ý?","Niềm tin đó đến từ trải nghiệm, quan sát hay mong muốn?","Thách thức"],
-["Bạn nghĩ điều gì quan trọng hơn: được thấu hiểu hay được chấp nhận?","Bạn có thể chấp nhận một người mà chưa hoàn toàn hiểu họ không?","Thách thức"],
-["Nếu không cần chứng minh điều gì với bất kỳ ai, bạn sẽ sống khác hiện tại ra sao?","Điều gì đang khiến bạn cảm thấy phải chứng minh bản thân?","Thách thức"]
-]},
-{ name:"05 · The Love — Tình yêu và chúng ta", tag:"THE LOVE", qs:[
-["Điều gì khiến bạn cảm thấy được yêu thương rõ nhất: lời nói, thời gian, hành động, tiếp xúc hay sự quan tâm nhỏ?","Bạn có thể kể một ví dụ rất cụ thể không?","Nhẹ nhàng"],
-["Khi có bất đồng, bạn muốn giải quyết ngay hay cần thời gian bình tĩnh trước?","Hai người có thể thống nhất một cách tạm dừng và quay lại cuộc trò chuyện như thế nào?","Sâu"],
-["Điều gì với bạn là ranh giới quan trọng trong một mối quan hệ?","Làm sao để nói về ranh giới mà không biến nó thành kiểm soát người kia?","Sâu"],
-["Bạn mong đợi mức độ liên lạc như thế nào khi cả hai bận rộn?","Điều gì khiến bạn cảm thấy được quan tâm mà không cần nhắn tin liên tục?","Nhẹ nhàng"],
-["Bạn nghĩ điều gì nên được giữ riêng tư và điều gì nên chia sẻ trong một mối quan hệ?","Quan điểm của bạn về quyền riêng tư, điện thoại và mật khẩu là gì?","Thách thức"],
-["Nếu một người cần nhiều sự gần gũi hơn người còn lại, hai người nên thương lượng thế nào?","Làm sao để nhu cầu của cả hai đều được coi trọng?","Thách thức"],
-["Bạn muốn được góp ý như thế nào khi mình làm điều khiến người kia buồn?","Có kiểu góp ý nào khiến bạn lập tức phòng thủ?","Sâu"],
-["Theo bạn, phản bội bắt đầu từ đâu: hành động, ý định, sự giấu giếm hay điều gì khác?","Hai người có cần định nghĩa rõ những ranh giới này không?","Thách thức"],
-["Bạn muốn mối quan hệ này phát triển với tốc độ như thế nào? Điều gì khiến bạn thấy quá nhanh hoặc quá chậm?","Có điều gì bạn muốn cả hai chưa cần vội quyết định lúc này?","Sâu"],
-["Nếu một ngày tình cảm không còn luôn mãnh liệt như lúc mới yêu, điều gì sẽ khiến bạn vẫn chọn chăm sóc mối quan hệ?","Bạn nghĩ tình yêu cần cảm xúc, cam kết hay cả hai?","Thách thức"]
-]},
-{ name:"06 · The Future — Tương lai", tag:"THE FUTURE", qs:[
-["Nếu nhìn về 5 năm tới, một ngày bình thường lý tưởng của bạn sẽ diễn ra như thế nào?","Trong bức tranh đó, những người thân yêu xuất hiện ở vị trí nào?","Nhẹ nhàng"],
-["Bạn muốn xây dựng sự nghiệp để có điều gì: tự do, ổn định, ảnh hưởng, sáng tạo hay điều khác?","Bạn sẵn sàng đánh đổi điều gì và không sẵn sàng đánh đổi điều gì?","Sâu"],
-["Bạn hình dung cuộc sống gia đình tương lai như thế nào?","Có điều gì từ gia đình hiện tại bạn muốn tiếp nối hoặc làm khác đi?","Sâu"],
-["Bạn nghĩ thế nào về tiền bạc trong một mối quan hệ lâu dài: chia sẻ, độc lập hay kết hợp cả hai?","Điều gì cần minh bạch để cả hai cảm thấy công bằng?","Thách thức"],
-["Bạn có muốn kết hôn hoặc có con không, hay vẫn đang khám phá câu trả lời?","Nếu hai người có mong muốn khác nhau, bạn nghĩ nên đối thoại ra sao?","Thách thức"],
-["Bạn muốn sống ở đâu và theo nhịp sống như thế nào khi trưởng thành?","Bạn ưu tiên điều gì khi phải chọn giữa cơ hội cá nhân và nơi người mình yêu muốn sống?","Sâu"],
-["Bạn mong người đồng hành sẽ hỗ trợ mình như thế nào khi theo đuổi ước mơ?","Bạn có thể hỗ trợ ước mơ của người kia theo cách nào?","Sâu"],
-["Nếu một trong hai trải qua giai đoạn khó khăn kéo dài, điều gì sẽ giúp hai người không biến thành đối thủ của nhau?","Bạn nghĩ sự hỗ trợ có giới hạn lành mạnh trông như thế nào?","Thách thức"],
-["Bạn hy vọng phiên bản tương lai của mình sẽ cảm ơn bản thân hiện tại vì điều gì?","Có bước nhỏ nào bạn muốn bắt đầu ngay bây giờ?","Nhẹ nhàng"],
-["Khi nhìn lại một mối quan hệ sau nhiều năm, bạn muốn có thể nói rằng hai người đã giúp nhau trở thành người như thế nào?","Điều gì chúng ta có thể bắt đầu làm từ tuần này để tiến gần hơn tới điều đó?","Sâu"]
-]},
-{ name:"07 · The What If — Những tình huống khó", tag:"THE WHAT IF", qs:[
-["Nếu một ngày một người nhận được cơ hội công việc rất tốt ở một thành phố khác, hai người sẽ cân nhắc những điều gì trước khi quyết định?","Điều gì là ưu tiên, điều gì có thể thương lượng?","Thách thức"],
-["Nếu bạn nhận ra mình đang buồn vì một điều người kia không hề biết, bạn mong người kia tự nhận ra hay muốn mình chủ động nói?","Bạn có thể làm gì để nhu cầu của mình dễ được hiểu hơn?","Sâu"],
-["Nếu hai người bất đồng sâu sắc về một vấn đề đạo đức hoặc xã hội, điều gì giúp cuộc trò chuyện vẫn an toàn?","Có quan điểm nào là khác biệt có thể chấp nhận, và đâu là giới hạn?","Thách thức"],
-["Nếu một người cần tạm xa nhau để suy nghĩ, hai người sẽ thống nhất thời gian và cách liên lạc thế nào?","Làm sao để khoảng lặng không trở thành hình phạt im lặng?","Thách thức"],
-["Nếu bạn phát hiện mình đã làm người kia tổn thương dù không cố ý, điều gì quan trọng hơn: giải thích ý định hay công nhận tác động?","Bạn muốn cả hai xử lý chuyện đó ra sao?","Thách thức"],
-["Nếu cả hai đều mệt mỏi và không ai có thể chủ động chăm sóc người còn lại, hai người có thể làm gì?","Hệ thống hỗ trợ ngoài mối quan hệ của mỗi người là gì?","Thách thức"],
-["Nếu tình yêu khiến bạn phải thay đổi một thói quen lâu năm, làm sao biết đó là trưởng thành cùng nhau hay đánh mất bản thân?","Bạn sẽ nhận ra ranh giới ấy bằng dấu hiệu nào?","Thách thức"],
-["Nếu sau này nhận ra hai người muốn những tương lai rất khác nhau, bạn nghĩ thế nào là một cách đối diện tử tế?","Điều gì không nên bị hy sinh chỉ để giữ một mối quan hệ?","Thách thức"]
-]}
+const T=[
+["Quá khứ & tuổi thơ","Khi còn nhỏ, bạn thường là đứa trẻ như thế nào? Có phần nào của bạn ngày ấy vẫn còn nguyên đến bây giờ?","Nếu gặp phiên bản 8 tuổi của mình, em ấy sẽ ngạc nhiên nhất về điều gì ở bạn hiện tại?","Nhẹ nhàng"],
+["Quá khứ & tuổi thơ","Ký ức gia đình nào khiến bạn cảm thấy được yêu thương nhất?","Điều gì trong ký ức đó bạn muốn mang theo vào mái ấm tương lai?","Nhẹ nhàng"],
+["Quá khứ & tuổi thơ","Có trải nghiệm nào thời thơ ấu khiến bạn học cách che giấu cảm xúc hoặc tự mình giải quyết mọi chuyện?","Ngày nay điều đó còn ảnh hưởng đến cách bạn nhờ giúp đỡ không?","Sâu"],
+["Quá khứ & tuổi thơ","Ai là người ảnh hưởng lớn nhất đến cách bạn nhìn nhận thế giới?","Bạn tiếp nhận điều gì từ họ, và điều gì bạn quyết định không lặp lại?","Sâu"],
+["Quá khứ & tuổi thơ","Có giai đoạn nào bạn cảm thấy mình đã phải trưởng thành quá sớm?","Bạn nghĩ mình đã đánh đổi điều gì để vượt qua?","Thách thức"],
+["Quá khứ & tuổi thơ","Một quyết định trong quá khứ nào đã thay đổi hướng đi cuộc đời bạn?","Nếu không có quyết định đó, bạn sẽ trở thành người thế nào?","Sâu"],
+["Quá khứ & tuổi thơ","Có điều gì về quá khứ mà người khác thường hiểu sai khi nghe bạn kể?","Bạn muốn người nghe hiểu điều gì sâu hơn câu chuyện bề mặt?","Sâu"],
+["Quá khứ & tuổi thơ","Bạn từng có ước mơ rất lớn khi còn nhỏ không? Nó đã thay đổi ra sao?","Có phần nào trong ước mơ ấy bạn vẫn muốn thực hiện?","Nhẹ nhàng"],
+["Nội tâm & tổn thương","Khi buồn hoặc tổn thương, bạn thường im lặng, nói ra, tránh né hay tìm người ở cạnh?","Người thân thiết nên làm gì để bạn cảm thấy an toàn?","Sâu"],
+["Nội tâm & tổn thương","Điều gì khiến bạn khó mở lòng hoặc khó tin tưởng một người?","Niềm tin được xây dựng bằng lời nói, thời gian hay hành động?","Sâu"],
+["Nội tâm & tổn thương","Bạn có nỗi sợ nào mà đôi khi chính bạn cũng thấy khó giải thích?","Nỗi sợ ấy đang bảo vệ bạn khỏi điều gì và ngăn bạn khỏi điều gì?","Thách thức"],
+["Nội tâm & tổn thương","Có lời nói nào bạn từng nghe và đến giờ vẫn nhớ?","Bạn ước ngày ấy mình được nghe câu gì thay thế?","Sâu"],
+["Nội tâm & tổn thương","Khi cảm thấy mình không đủ tốt, bạn thường tự nói gì với bản thân?","Bạn có thể nói câu gì dịu dàng hơn với chính mình?","Thách thức"],
+["Nội tâm & tổn thương","Bạn thường khó tha thứ cho người khác ở điều gì? Còn với chính mình?","Ranh giới nào cần được tôn trọng để bạn có thể tha thứ?","Thách thức"],
+["Nội tâm & tổn thương","Có phần nào trong con người bạn mà bạn sợ người khác nhìn thấy rồi sẽ không còn yêu quý bạn?","Bạn cần điều gì để có thể cho người khác thấy phần đó từ từ?","Thách thức"],
+["Nội tâm & tổn thương","Khi bạn nói “không sao”, có khả năng nào là bạn thực sự đang không ổn?","Làm sao để người kia hỏi han mà không khiến bạn thấy bị ép chia sẻ?","Sâu"],
+["Con người hiện tại","Ba giá trị nào bạn không muốn đánh mất dù cuộc sống thay đổi?","Lần gần nhất bạn phải lựa chọn giữa một giá trị và sự tiện lợi là khi nào?","Sâu"],
+["Con người hiện tại","Bạn tự hào nhất về phẩm chất nào? Phẩm chất nào đôi khi cũng gây rắc rối?","Bạn đang học cách cân bằng hai mặt đó thế nào?","Nhẹ nhàng"],
+["Con người hiện tại","Người khác thường nhìn nhận sai điều gì về tính cách của bạn?","Bạn muốn được nhìn nhận chính xác hơn ở khía cạnh nào?","Sâu"],
+["Con người hiện tại","Điều gì khiến bạn cảm thấy mình đang sống đúng với con người thật?","Có điều gì bạn đang làm chỉ vì kỳ vọng của người khác không?","Thách thức"],
+["Con người hiện tại","Bạn định nghĩa thành công thế nào nếu không dùng tiền bạc hay danh tiếng?","Định nghĩa đó có giống điều bạn đang theo đuổi?","Sâu"],
+["Con người hiện tại","Bạn cần bao nhiêu thời gian một mình để cảm thấy cân bằng?","Làm sao để người yêu không hiểu nhầm nhu cầu riêng tư là xa cách?","Sâu"],
+["Con người hiện tại","Có niềm tin nào bạn từng chắc chắn đúng nhưng sau này đã thay đổi?","Điều gì khiến bạn đủ can đảm thay đổi quan điểm?","Thách thức"],
+["Con người hiện tại","Khi mắc lỗi, bạn thường tự bảo vệ mình hay dễ dàng nhận trách nhiệm?","Điều gì khiến việc xin lỗi trở nên khó khăn?","Thách thức"],
+["Niềm tin & thế giới quan","Theo bạn, một cuộc sống có ý nghĩa là cuộc sống như thế nào?","Một điều nhỏ bạn có thể làm ngày mai để sống gần hơn với ý nghĩa ấy?","Sâu"],
+["Niềm tin & thế giới quan","Con người có thể thực sự thay đổi không, hay chỉ học cách kiểm soát bản thân tốt hơn?","Điều gì khiến bạn tin như vậy?","Thách thức"],
+["Niềm tin & thế giới quan","Bạn thường tìm thấy bình yên ở đâu: con người, địa điểm, hoạt động hay suy nghĩ?","Người yêu góp phần tạo bình yên mà không chịu trách nhiệm cho toàn bộ hạnh phúc của bạn thế nào?","Sâu"],
+["Niềm tin & thế giới quan","Cô đơn và ở một mình khác nhau thế nào?","Lần gần nhất bạn cô đơn dù đang ở cạnh người khác là khi nào?","Sâu"],
+["Niềm tin & thế giới quan","Có nguyên tắc sống nào bạn sẽ không thỏa hiệp, kể cả khi mất đi một cơ hội?","Nếu người bạn yêu không đồng ý, hai người nên làm gì?","Thách thức"],
+["Niềm tin & thế giới quan","Bạn tin điều gì về tình yêu mà nhiều người có thể không đồng ý?","Niềm tin đó đến từ trải nghiệm, quan sát hay mong muốn?","Thách thức"],
+["Niềm tin & thế giới quan","Điều gì quan trọng hơn: được thấu hiểu hay được chấp nhận?","Bạn có thể chấp nhận một người mà chưa hoàn toàn hiểu họ không?","Thách thức"],
+["Niềm tin & thế giới quan","Nếu không cần chứng minh điều gì với bất kỳ ai, bạn sẽ sống khác hiện tại ra sao?","Điều gì khiến bạn cảm thấy phải chứng minh bản thân?","Thách thức"],
+["Tình yêu & chúng ta","Điều gì khiến bạn cảm thấy được yêu thương rõ nhất: lời nói, thời gian, hành động, tiếp xúc hay quan tâm nhỏ?","Bạn kể một ví dụ cụ thể được không?","Nhẹ nhàng"],
+["Tình yêu & chúng ta","Khi bất đồng, bạn muốn giải quyết ngay hay cần thời gian bình tĩnh?","Hai người thống nhất cách tạm dừng và quay lại thế nào?","Sâu"],
+["Tình yêu & chúng ta","Điều gì là ranh giới quan trọng trong một mối quan hệ?","Làm sao nói về ranh giới mà không kiểm soát người kia?","Sâu"],
+["Tình yêu & chúng ta","Bạn mong đợi mức độ liên lạc thế nào khi cả hai bận rộn?","Điều gì khiến bạn thấy được quan tâm mà không cần nhắn tin liên tục?","Nhẹ nhàng"],
+["Tình yêu & chúng ta","Điều gì nên được giữ riêng tư và điều gì nên chia sẻ trong một mối quan hệ?","Quan điểm của bạn về quyền riêng tư, điện thoại và mật khẩu?","Thách thức"],
+["Tình yêu & chúng ta","Nếu một người cần gần gũi hơn người còn lại, hai người nên thương lượng thế nào?","Làm sao để nhu cầu cả hai đều được coi trọng?","Thách thức"],
+["Tình yêu & chúng ta","Bạn muốn được góp ý thế nào khi mình làm người kia buồn?","Có kiểu góp ý nào khiến bạn lập tức phòng thủ?","Sâu"],
+["Tình yêu & chúng ta","Theo bạn, phản bội bắt đầu từ đâu: hành động, ý định, sự giấu giếm hay điều gì khác?","Hai người có cần định nghĩa rõ những ranh giới này không?","Thách thức"],
+["Tình yêu & chúng ta","Bạn muốn mối quan hệ này phát triển với tốc độ nào? Điều gì khiến bạn thấy quá nhanh hoặc quá chậm?","Có điều gì hai bạn chưa cần vội quyết định lúc này?","Sâu"],
+["Tình yêu & chúng ta","Nếu tình cảm không còn mãnh liệt như lúc mới yêu, điều gì khiến bạn vẫn chọn chăm sóc mối quan hệ?","Tình yêu cần cảm xúc, cam kết hay cả hai?","Thách thức"],
+["Tương lai","Nhìn về 5 năm tới, một ngày bình thường lý tưởng của bạn diễn ra thế nào?","Trong bức tranh đó, những người thân yêu xuất hiện ở vị trí nào?","Nhẹ nhàng"],
+["Tương lai","Bạn muốn xây dựng sự nghiệp để có điều gì: tự do, ổn định, ảnh hưởng, sáng tạo hay điều khác?","Bạn sẵn sàng đánh đổi gì và không sẵn sàng đánh đổi gì?","Sâu"],
+["Tương lai","Bạn hình dung cuộc sống gia đình tương lai thế nào?","Có điều gì từ gia đình hiện tại bạn muốn tiếp nối hoặc làm khác đi?","Sâu"],
+["Tương lai","Bạn nghĩ thế nào về tiền bạc trong mối quan hệ lâu dài: chia sẻ, độc lập hay kết hợp?","Điều gì cần minh bạch để cả hai cảm thấy công bằng?","Thách thức"],
+["Tương lai","Bạn có muốn kết hôn hoặc có con không, hay vẫn đang khám phá câu trả lời?","Nếu hai người mong muốn khác nhau, nên đối thoại ra sao?","Thách thức"],
+["Tương lai","Bạn muốn sống ở đâu và theo nhịp sống thế nào khi trưởng thành?","Bạn ưu tiên gì khi chọn giữa cơ hội cá nhân và nơi người yêu muốn sống?","Sâu"],
+["Tương lai","Bạn mong người đồng hành hỗ trợ mình thế nào khi theo đuổi ước mơ?","Bạn có thể hỗ trợ ước mơ của người kia theo cách nào?","Sâu"],
+["Tương lai","Nếu một trong hai trải qua giai đoạn khó khăn kéo dài, điều gì giúp hai người không thành đối thủ?","Sự hỗ trợ có giới hạn lành mạnh trông thế nào?","Thách thức"],
+["Tương lai","Bạn hy vọng phiên bản tương lai sẽ cảm ơn bản thân hiện tại vì điều gì?","Có bước nhỏ nào bạn muốn bắt đầu ngay bây giờ?","Nhẹ nhàng"],
+["Tương lai","Nhìn lại mối quan hệ sau nhiều năm, bạn muốn hai người đã giúp nhau trở thành người thế nào?","Điều gì có thể bắt đầu làm từ tuần này?","Sâu"]
 ];
-let chapterIndex=0, qIndex=0, revealed=false;
-const done=new Set();
-const $=id=>document.getElementById(id);
-function key(){return chapterIndex+"-"+qIndex}
-function render(){
- const c=chapters[chapterIndex], q=c.qs[qIndex];
- $("category").value=chapterIndex;$("count").textContent=c.qs.length+" câu hỏi";
- $("position").textContent=`Câu ${qIndex+1}/${c.qs.length}`;
- $("bar").style.width=((qIndex+1)/c.qs.length*100)+"%";
- $("chapter").textContent=c.tag;$("level").textContent=q[2];
- $("question").textContent=q[0];$("follow").textContent=revealed?"Gợi ý đào sâu: "+q[1]:"Bạn có thể mở gợi ý đào sâu nếu muốn đi xa hơn.";
- $("reveal").textContent=revealed?"Ẩn gợi ý":"Gợi ý đào sâu";
- $("doneText").textContent=done.has(key())?"✓ Hai bạn đã đánh dấu câu này.":"";
- $("done").textContent=done.has(key())?"Đã trò chuyện ✓":"Đánh dấu đã trò chuyện ✓";
- $("prev").disabled=chapterIndex===0&&qIndex===0;
- $("next").disabled=chapterIndex===chapters.length-1&&qIndex===c.qs.length-1;
-}
-chapters.forEach((c,i)=>{let o=document.createElement("option");o.value=i;o.textContent=c.name;$("category").append(o)});
-$("category").addEventListener("change",e=>{chapterIndex=+e.target.value;qIndex=0;revealed=false;render()});
-$("prev").onclick=()=>{if(qIndex>0)qIndex--;else if(chapterIndex>0){chapterIndex--;qIndex=chapters[chapterIndex].qs.length-1}revealed=false;render()};
-$("next").onclick=()=>{if(qIndex<chapters[chapterIndex].qs.length-1)qIndex++;else if(chapterIndex<chapters.length-1){chapterIndex++;qIndex=0}revealed=false;render()};
-$("random").onclick=()=>{let all=[];chapters.forEach((c,ci)=>c.qs.forEach((q,qi)=>{if(!(ci===chapterIndex&&qi===qIndex))all.push([ci,qi])}));let [ci,qi]=all[Math.floor(Math.random()*all.length)];chapterIndex=ci;qIndex=qi;revealed=false;render()};
-$("reveal").onclick=()=>{revealed=!revealed;render()};
-$("done").onclick=()=>{if(done.has(key()))done.delete(key());else done.add(key());render()};
-render();
-</script>
-</body></html>
+const D=[
+["Ấm áp & kết nối","Nhìn vào mắt nhau trong 30 giây. Không cần nói gì, chỉ mỉm cười nếu thấy ngại.","Sau đó mỗi người nói một cảm giác vừa xuất hiện.","Dễ"],
+["Ấm áp & kết nối","Nói ba điều nhỏ ở người kia khiến bạn thấy dễ mến.","Chọn những điều cụ thể, không chỉ nói “bạn tốt”.","Dễ"],
+["Ấm áp & kết nối","Kể lại khoảnh khắc đầu tiên bạn nhận ra mình có cảm tình với người kia.","Người kia có thể kể phiên bản ký ức của họ.","Dễ"],
+["Ấm áp & kết nối","Chọn một bài hát khiến bạn nghĩ đến người kia và giải thích lý do.","Cùng nghe một đoạn nếu cả hai muốn.","Dễ"],
+["Ấm áp & kết nối","Viết lời nhắn 3 câu mà bạn muốn người kia đọc vào một ngày mệt mỏi.","Có thể đọc thành tiếng hoặc để người kia tự đọc.","Dễ"],
+["Ấm áp & kết nối","Mỗi người nói một điều muốn cùng thử làm trong tháng tới.","Chọn một điều nhỏ và thực tế.","Dễ"],
+["Ấm áp & kết nối","Khen người kia một điều không liên quan đến ngoại hình.","Nói vì sao phẩm chất đó có ý nghĩa với bạn.","Dễ"],
+["Ấm áp & kết nối","Cùng tạo một cái bắt tay hoặc mật mã riêng của hai người.","Đặt tên cho “nghi thức” nhỏ đó.","Vui"],
+["Ấm áp & kết nối","Hỏi người kia có muốn một cái ôm không; nếu cả hai đồng ý, ôm trong 20 giây.","Nếu không, thay bằng nắm tay hoặc cử chỉ cả hai thoải mái.","Dễ"],
+["Ấm áp & kết nối","Mỗi người kể một điều mình biết ơn trong ngày hôm nay.","Lắng nghe mà không chen ngang.","Dễ"],
+["Sáng tạo & vui vẻ","Vẽ chân dung người kia trong 60 giây, không cần đẹp.","Đưa bức vẽ cho người kia và đặt tên tác phẩm.","Vui"],
+["Sáng tạo & vui vẻ","Diễn tả người kia bằng ba emoji; để họ đoán ý nghĩa.","Sau đó đổi lượt.","Vui"],
+["Sáng tạo & vui vẻ","Cùng nghĩ ra tên phim và tagline cho câu chuyện hai người đến hôm nay.","Tên phim có thể hài hước hoặc lãng mạn.","Vui"],
+["Sáng tạo & vui vẻ","Hát một đoạn điệp khúc mà bạn nghĩ người kia có thể thích.","Có thể chọn hát cùng nhau nếu ngại.","Vui"],
+["Sáng tạo & vui vẻ","Trong một phút, giới thiệu người kia như nhân vật chính của một bộ phim.","Người kia chọn thể loại phim.","Vui"],
+["Sáng tạo & vui vẻ","Tạo playlist mini gồm ba bài: một bài cho hiện tại, một cho người kia, một cho tương lai.","Giải thích lựa chọn của bạn.","Vui"],
+["Sáng tạo & vui vẻ","Cùng nghĩ ra món ăn hoặc thức uống đại diện cho tính cách mỗi người.","Mô tả nguyên liệu và lý do.","Vui"],
+["Sáng tạo & vui vẻ","Chụp ảnh bàn tay hoặc đồ vật của hai người tạo thành bố cục vui.","Chỉ chụp và chia sẻ nếu cả hai đồng ý.","Vui"],
+["Sáng tạo & vui vẻ","Nói chuyện 2 phút bằng giọng của một nhân vật tưởng tượng.","Không cần diễn hay, chỉ cần làm nhau bật cười.","Vui"],
+["Sáng tạo & vui vẻ","Mỗi người đặt cho người kia một biệt danh dễ thương, kèm lời giải thích.","Người nhận có quyền từ chối biệt danh.","Vui"],
+["Can đảm & chân thành","Nói một điều bạn thường ngại nói nhưng muốn người kia biết ở thời điểm này.","Chỉ chia sẻ điều bạn đã sẵn sàng; không cần tiết lộ bí mật đau lòng.","Sâu"],
+["Can đảm & chân thành","Hỏi người kia: “Có điều gì mình làm khiến bạn chưa thoải mái không?” rồi chỉ lắng nghe.","Không tranh luận hoặc yêu cầu họ rút lại câu trả lời.","Sâu"],
+["Can đảm & chân thành","Nói một ranh giới cá nhân mà bạn muốn người kia biết và tôn trọng.","Sau đó hỏi xem người kia có ranh giới nào muốn chia sẻ không.","Sâu"],
+["Can đảm & chân thành","Kể về một lần bạn sai và điều bạn học được từ lần đó.","Tập trung vào trách nhiệm của bản thân, không đổ lỗi.","Sâu"],
+["Can đảm & chân thành","Nói một điều bạn đang cố gắng cải thiện ở bản thân.","Người kia có thể hỏi bạn muốn được hỗ trợ thế nào.","Sâu"],
+["Can đảm & chân thành","Hoàn thành câu: “Mình cảm thấy an toàn khi…”","Mỗi người hoàn thành câu bằng ví dụ cụ thể.","Sâu"],
+["Can đảm & chân thành","Hỏi người kia điều gì giúp họ cảm thấy được lắng nghe, rồi nhắc lại bằng lời của bạn.","Để họ xác nhận xem bạn đã hiểu đúng chưa.","Sâu"],
+["Can đảm & chân thành","Nói một nỗi lo nhỏ về việc bắt đầu một mối quan hệ mới.","Người kia chỉ cần cảm ơn vì bạn đã chia sẻ.","Sâu"],
+["Can đảm & chân thành","Cùng thống nhất một câu nói an toàn để dùng khi một trong hai cần tạm dừng.","Ví dụ: “Mình muốn nghỉ một chút rồi quay lại nhé.”","Sâu"],
+["Can đảm & chân thành","Mỗi người nói một điều muốn đi chậm lại và một điều mong được khám phá thêm.","Không cần cam kết vượt quá hiện tại.","Sâu"],
+["Cùng trải nghiệm","Lên kế hoạch cho một buổi hẹn dưới ngân sách do cả hai tự chọn.","Chốt ý tưởng, thời gian và ai chuẩn bị gì.","Dễ"],
+["Cùng trải nghiệm","Đi dạo 10 phút và mỗi người chỉ cho người kia ba thứ mình thấy thú vị.","Có thể là kiến trúc, cây cối, âm thanh hoặc góc phố.","Dễ"],
+["Cùng trải nghiệm","Cùng pha đồ uống hoặc chuẩn bị món ăn đơn giản.","Chia việc và thử món của nhau nếu cả hai muốn.","Dễ"],
+["Cùng trải nghiệm","Chọn chủ đề mới mà cả hai chưa biết và cùng tìm hiểu trong 10 phút.","Mỗi người chia sẻ một điều bất ngờ vừa học.","Dễ"],
+["Cùng trải nghiệm","Tạo danh sách “10 điều muốn thử cùng nhau”, không cần điều gì lớn.","Mỗi người đóng góp ít nhất năm ý tưởng.","Dễ"],
+["Cùng trải nghiệm","Mỗi người chọn một địa điểm bình yên muốn đưa người kia đến.","Giải thích vì sao nơi đó có ý nghĩa với mình.","Dễ"],
+["Cùng trải nghiệm","Chơi trò đoán sở thích: mỗi người đoán ba món ăn, bài hát hoặc hoạt động người kia thích.","Kiểm tra đáp án và tìm hiểu điều bất ngờ.","Vui"],
+["Cùng trải nghiệm","Dành 5 phút không dùng điện thoại để trò chuyện và chú ý hoàn toàn vào nhau.","Sau đó chia sẻ xem điều gì khác biệt.","Dễ"],
+["Cùng trải nghiệm","Cùng chọn một cuốn sách, bộ phim hoặc podcast để trải nghiệm trong tuần này.","Hẹn nhau một buổi trao đổi cảm nhận.","Dễ"],
+["Cùng trải nghiệm","Mỗi người đề xuất một việc tử tế nhỏ có thể cùng làm cho người khác.","Chọn việc phù hợp, an toàn và không cần phô trương.","Dễ"],
+["Lãng mạn vừa đủ","Nói một câu bạn muốn nghe khi có một ngày tồi tệ.","Người kia có thể thử nói câu ấy bằng lời của họ.","Dễ"],
+["Lãng mạn vừa đủ","Tạo lời chúc ngủ ngon hoặc chào buổi sáng mang dấu ấn riêng của hai người.","Chỉ dùng nếu cả hai thích kiểu nhắn tin này.","Vui"],
+["Lãng mạn vừa đủ","Mô tả buổi hẹn lý tưởng của bạn trong 60 giây.","Người kia chọn một chi tiết muốn thử thực hiện.","Dễ"],
+["Lãng mạn vừa đủ","Nếu cả hai đồng ý, nắm tay trong lúc mỗi người kể một kỷ niệm vui gần đây.","Có thể thay bằng ngồi cạnh nhau nếu thoải mái hơn.","Dễ"],
+["Lãng mạn vừa đủ","Nói một điều bạn tò mò muốn biết thêm về người kia.","Chọn câu hỏi nhẹ nhàng, không xâm phạm riêng tư.","Dễ"],
+["Lãng mạn vừa đủ","Viết một tấm “phiếu hẹn hò” cho hoạt động hai người muốn làm.","Ghi ý tưởng, không cần ấn định ngày nếu chưa tiện.","Vui"],
+["Lãng mạn vừa đủ","Mỗi người chia sẻ một khoảnh khắc trong buổi hôm nay mà mình muốn nhớ.","Có thể lưu lại bằng một dòng nhật ký chung.","Dễ"],
+["Lãng mạn vừa đủ","Nói một lời cảm ơn cụ thể dành cho người kia trong tuần vừa qua.","Kể rõ hành động nào khiến bạn trân trọng.","Dễ"],
+["Lãng mạn vừa đủ","Cùng chọn câu trích dẫn đại diện cho cách hai người muốn đối xử với nhau.","Giải thích vì sao câu đó quan trọng.","Sâu"],
+["Lãng mạn vừa đủ","Kết thúc lượt chơi bằng cách mỗi người nói một điều mong chờ ở lần gặp tiếp theo.","Giữ lời hứa ở mức thực tế và thoải mái.","Dễ"]
+];
+const decks={truth:T,dare:D};let mode="truth",cat=0,index=0,revealed=false;const done=new Set();const $=id=>document.getElementById(id);
+function cats(){return [...new Set(decks[mode].map(x=>x[0]))]}function items(){return decks[mode].filter(x=>x[0]===cats()[cat])}function key(){return mode+"-"+cat+"-"+index}
+function render(){let cs=cats(),arr=items(),q=arr[index];$("category").innerHTML="";cs.forEach((s,i)=>{let o=document.createElement("option");o.value=i;o.textContent=s;$("category").append(o)});$("category").value=cat;$("catLabel").textContent="Chọn chủ đề "+(mode==="truth"?"Truth":"Dare");$("count").textContent=arr.length+" thẻ";$("position").textContent=`Thẻ ${index+1}/${arr.length}`;$("bar").style.width=(100*(index+1)/arr.length)+"%";$("card").className="card "+mode;$("kind").textContent=mode==="truth"?"TRUTH · SỰ THẬT":"DARE · THỬ THÁCH";$("level").textContent=q[3];$("prompt").textContent=q[1];$("extra").textContent=revealed?(mode==="truth"?"Gợi ý đào sâu: ":"Biến thể / lưu ý: ")+q[2]:(mode==="truth"?"Mở gợi ý để tiếp tục cuộc trò chuyện.":"Mở để xem biến thể hoặc lưu ý cho thử thách.");$("reveal").textContent=revealed?"Ẩn gợi ý":"Gợi ý / Biến thể";$("doneText").textContent=done.has(key())?"✓ Đã đánh dấu thẻ này.":"";$("done").textContent=done.has(key())?"Đã chơi ✓":"Đánh dấu đã chơi ✓";$("prev").disabled=index===0;$("next").disabled=index===arr.length-1;$("truthTab").className=mode==="truth"?"active truth":"";$("dareTab").className=mode==="dare"?"active dare":""}
+function setMode(m){mode=m;cat=0;index=0;revealed=false;render()}$("truthTab").onclick=()=>setMode("truth");$("dareTab").onclick=()=>setMode("dare");$("category").onchange=e=>{cat=+e.target.value;index=0;revealed=false;render()};$("prev").onclick=()=>{index=Math.max(0,index-1);revealed=false;render()};$("next").onclick=()=>{index=Math.min(items().length-1,index+1);revealed=false;render()};$("random").onclick=()=>{let n=items().length;if(n>1){let r=index;while(r===index)r=Math.floor(Math.random()*n);index=r}revealed=false;render()};$("reveal").onclick=()=>{revealed=!revealed;render()};$("done").onclick=()=>{done.has(key())?done.delete(key()):done.add(key());render()};render();
+</script></body></html>
